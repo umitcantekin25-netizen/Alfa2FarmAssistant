@@ -1,0 +1,22 @@
+name: Build Windows EXE
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Publish single-file EXE
+        run: dotnet publish Alfa2FarmAssistant.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Alfa2FarmAssistant-Windows10
+          path: bin/Release/net8.0-windows/win-x64/publish/Alfa2FarmAssistant.exe
